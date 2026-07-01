@@ -1,0 +1,50 @@
+name: Refresh AI agent assets
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Monday 06:00 UTC
+  workflow_dispatch:        # allow manual trigger for out-of-band updates
+
+jobs:
+  apm-update:
+    name: Update APM dependencies and open PR
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Pin action version — same pin as apm-install-ci.yml.
+      # When you bump this, also run `apm install` locally to refresh the lockfile.
+      - name: Update APM assets
+        uses: microsoft/apm-action@v1.2.0
+        with:
+          compile: 'true'
+          # update: 'true'
+          # audit-report: 'true'
+
+      # Open a PR only when files changed.
+      # IMPORTANT: configure branch protection to require at least one human review
+      # on the `apm/auto-update` branch before merge — auto-PRs should not
+      # self-merge, especially when community-maintained packages are in the allow-list.
+      - name: Open PR if changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          title: 'chore: update AI agent assets (apm refresh)'
+          body: |
+            Automated dependency refresh from `apm update`.
+
+            **Review checklist before merging:**
+            - [ ] Read the diff in `.apm/` for unexpected changes from community packages.
+            - [ ] Confirm `apm.lock.yaml` integrity hashes have updated (not just timestamps).
+            - [ ] Check the APM audit report attached as a workflow artifact for new violations.
+            - [ ] If any `awesome-copilot` package changed, review the upstream changelog.
+          branch: apm/auto-update
+          commit-message: 'chore: apm refresh [skip ci]'
+          labels: 'apm,automated'
+          # Require a human reviewer — do not set auto-merge on this PR.
+          reviewers: ''   # add your platform team GitHub handle(s) here

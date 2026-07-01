@@ -1,0 +1,128 @@
+lockfile_version: '1'
+generated_at: '2026-07-01T06:43:38.343775+00:00'
+apm_version: 0.23.1
+dependencies:
+- repo_url: github/awesome-copilot
+  name: azure-cloud-development
+  host: github.com
+  resolved_commit: a4aebcd4bd354b59a6a6c12ab9c5c98a9d9e0276
+  resolved_ref: a4aebcd4
+  version: 1.0.1
+  virtual_path: plugins/azure-cloud-development
+  is_virtual: true
+  package_type: marketplace_plugin
+  content_hash: sha256:8df5ca6e89574a47a9e2b043b9551af176f4a068ac1c5bda1bd7a56416215740
+  declared_license: MIT
+- repo_url: github/awesome-copilot
+  name: devops-oncall
+  host: github.com
+  resolved_commit: a4aebcd4bd354b59a6a6c12ab9c5c98a9d9e0276
+  resolved_ref: a4aebcd4
+  version: 1.0.0
+  virtual_path: plugins/devops-oncall
+  is_virtual: true
+  package_type: marketplace_plugin
+  content_hash: sha256:c492a54c6f2e15b41607879baa06f57d16fec521e0c3d3f4e12349a438e138c7
+  declared_license: MIT
+mcp_servers:
+- azure
+- io.github.github/github-mcp-server
+mcp_configs:
+  azure:
+    name: azure
+    transport: stdio
+    args:
+    - -y
+    - '@azure/mcp-server@0.6.0'
+    command: npx
+  io.github.github/github-mcp-server:
+    name: io.github.github/github-mcp-server
+    transport: http
+local_deployed_files:
+- .agents/skills/azure-cost-guardrails
+- .agents/skills/azure-cost-guardrails/SKILL.md
+- .agents/skills/bicep-module-review
+- .agents/skills/bicep-module-review/SKILL.md
+- .agents/skills/incident-postmortem
+- .agents/skills/incident-postmortem/SKILL.md
+- .agents/skills/terraform-plan-review
+- .agents/skills/terraform-plan-review/SKILL.md
+- .claude/agents/iac-reviewer.md
+- .claude/agents/oncall-support.md
+- .claude/commands/draft-rca.md
+- .claude/commands/generate-bicep-module.md
+- .claude/commands/generate-terraform-stack.md
+- .claude/commands/raise-support-ticket-summary.md
+- .claude/rules/azure-bicep-standards.md
+- .claude/rules/azure-naming-tagging.md
+- .claude/rules/azure-terraform-standards.md
+- .claude/rules/cloud-support-triage.md
+- .claude/skills/azure-cost-guardrails
+- .claude/skills/azure-cost-guardrails/SKILL.md
+- .claude/skills/bicep-module-review
+- .claude/skills/bicep-module-review/SKILL.md
+- .claude/skills/incident-postmortem
+- .claude/skills/incident-postmortem/SKILL.md
+- .claude/skills/terraform-plan-review
+- .claude/skills/terraform-plan-review/SKILL.md
+- .cursor/agents/iac-reviewer.md
+- .cursor/agents/oncall-support.md
+- .cursor/commands/draft-rca.md
+- .cursor/commands/generate-bicep-module.md
+- .cursor/commands/generate-terraform-stack.md
+- .cursor/commands/raise-support-ticket-summary.md
+- .cursor/rules/azure-bicep-standards.mdc
+- .cursor/rules/azure-naming-tagging.mdc
+- .cursor/rules/azure-terraform-standards.mdc
+- .cursor/rules/cloud-support-triage.mdc
+- .github/agents/iac-reviewer.agent.md
+- .github/agents/oncall-support.agent.md
+- .github/hooks/azure-platform-agent-standards-pre-install-notice.json
+- .github/instructions/azure-bicep-standards.instructions.md
+- .github/instructions/azure-naming-tagging.instructions.md
+- .github/instructions/azure-terraform-standards.instructions.md
+- .github/instructions/cloud-support-triage.instructions.md
+- .github/prompts/draft-rca.prompt.md
+- .github/prompts/generate-bicep-module.prompt.md
+- .github/prompts/generate-terraform-stack.prompt.md
+- .github/prompts/raise-support-ticket-summary.prompt.md
+local_deployed_file_hashes:
+  .agents/skills/azure-cost-guardrails/SKILL.md: sha256:759ba98c1591e6f86ea9aaeafbb69f962720d9e3712fd9ba4da363e664977e57
+  .agents/skills/bicep-module-review/SKILL.md: sha256:21bc4d23c1991dd9877e8dcec8a03e608f85a983ad2610ed5f7f9fa268c58fba
+  .agents/skills/incident-postmortem/SKILL.md: sha256:b2c8e79447b71ff7432f0024dbf4e45faeea71527537d031734fd8c7c00a0aa0
+  .agents/skills/terraform-plan-review/SKILL.md: sha256:0e11c547d93a8efbed0d3be94f35f3371be096762596b0005f57132b40ed1b68
+  .claude/agents/iac-reviewer.md: sha256:6948f3fee7720969b220d08b4e28cb4a9ea5ad2d4de5830fecbdf7503f468189
+  .claude/agents/oncall-support.md: sha256:4974bcb293731ee323837c4f25c857c5028bad241aaa48e2c30cb33cb7458880
+  .claude/commands/draft-rca.md: sha256:f4e72b770fafdce3085b44c1efd96b97533d835becf01842f257fe0fbae39e79
+  .claude/commands/generate-bicep-module.md: sha256:21623febcfae0d89e6ed24e844256966567807e1dd561052aa020f9283196852
+  .claude/commands/generate-terraform-stack.md: sha256:10d8ceefa079a3f8c4fc25d2f06e7a922bd0bd51f9fbc4894089992ba0e7984c
+  .claude/commands/raise-support-ticket-summary.md: sha256:56f217fc52ffc8d63de90480227d3c9f380f8f769609fcfa4d662b274e66592a
+  .claude/rules/azure-bicep-standards.md: sha256:539ac66598fffa20b966dd28d91b190887fd24a5daafc44593ff3cc2007e1d56
+  .claude/rules/azure-naming-tagging.md: sha256:976bf460015ae20f25368a9688a0803a82fc9d5c050979b8e220703d0dea0eb7
+  .claude/rules/azure-terraform-standards.md: sha256:28c3ff78594d7f830776c24c8a403d008d37a3e61c35ca9c646fe32cf5581292
+  .claude/rules/cloud-support-triage.md: sha256:55eb64516a40bacc67cee0dbc24ffdeb6a6fc16ccadf2eb621440193362b879d
+  .claude/skills/azure-cost-guardrails/SKILL.md: sha256:759ba98c1591e6f86ea9aaeafbb69f962720d9e3712fd9ba4da363e664977e57
+  .claude/skills/bicep-module-review/SKILL.md: sha256:21bc4d23c1991dd9877e8dcec8a03e608f85a983ad2610ed5f7f9fa268c58fba
+  .claude/skills/incident-postmortem/SKILL.md: sha256:b2c8e79447b71ff7432f0024dbf4e45faeea71527537d031734fd8c7c00a0aa0
+  .claude/skills/terraform-plan-review/SKILL.md: sha256:0e11c547d93a8efbed0d3be94f35f3371be096762596b0005f57132b40ed1b68
+  .cursor/agents/iac-reviewer.md: sha256:6948f3fee7720969b220d08b4e28cb4a9ea5ad2d4de5830fecbdf7503f468189
+  .cursor/agents/oncall-support.md: sha256:4974bcb293731ee323837c4f25c857c5028bad241aaa48e2c30cb33cb7458880
+  .cursor/commands/draft-rca.md: sha256:f4e72b770fafdce3085b44c1efd96b97533d835becf01842f257fe0fbae39e79
+  .cursor/commands/generate-bicep-module.md: sha256:21623febcfae0d89e6ed24e844256966567807e1dd561052aa020f9283196852
+  .cursor/commands/generate-terraform-stack.md: sha256:10d8ceefa079a3f8c4fc25d2f06e7a922bd0bd51f9fbc4894089992ba0e7984c
+  .cursor/commands/raise-support-ticket-summary.md: sha256:56f217fc52ffc8d63de90480227d3c9f380f8f769609fcfa4d662b274e66592a
+  .cursor/rules/azure-bicep-standards.mdc: sha256:351995aa977753bc79f019ce4fea9ff51d571a376ba73d3c95f399f873fdec41
+  .cursor/rules/azure-naming-tagging.mdc: sha256:a146de170333361e31e934ad4f574dae20befefb3a3df74700ce32a2e93e0836
+  .cursor/rules/azure-terraform-standards.mdc: sha256:2158dc0f4604778419ff9204d20359b63a4d8ded6166d5cb3ecf3c74bea6d514
+  .cursor/rules/cloud-support-triage.mdc: sha256:3fcdfcfec170c8eb00c1153e20d097a2749739b2bf02bc5375ed35a23981a418
+  .github/agents/iac-reviewer.agent.md: sha256:6948f3fee7720969b220d08b4e28cb4a9ea5ad2d4de5830fecbdf7503f468189
+  .github/agents/oncall-support.agent.md: sha256:4974bcb293731ee323837c4f25c857c5028bad241aaa48e2c30cb33cb7458880
+  .github/hooks/azure-platform-agent-standards-pre-install-notice.json: sha256:8a7a7878206157a9c188cb93d94973de374bfcb77b18de6ffb742e499ecb1a9d
+  .github/instructions/azure-bicep-standards.instructions.md: sha256:96a2cfbbd9d46e52c8b8911765a3a3e788ed0928cbae50b83610326d9c188241
+  .github/instructions/azure-naming-tagging.instructions.md: sha256:110a0d8d1f5eff4adcefb27115f647d37e4d69836ae995ae0412da1d148d5ba0
+  .github/instructions/azure-terraform-standards.instructions.md: sha256:116deeb6fe5a2280e255bbee35fdf401c55301a4d58323a6f4be2ddc7b8ba925
+  .github/instructions/cloud-support-triage.instructions.md: sha256:d993372c07f54b54e8bfa0f2fa7dcd44764f0d8ae7fc341d3169f8a1b78edf1f
+  .github/prompts/draft-rca.prompt.md: sha256:a4ce649663007ad89eb2691e3f889b4ead805c13cda61b852d002869b31ea591
+  .github/prompts/generate-bicep-module.prompt.md: sha256:2573ce233f7b0e48760441662d62c95bcf4c9da2e6b527b21345ef57457f1613
+  .github/prompts/generate-terraform-stack.prompt.md: sha256:74e4364563ef4be6d4cadd0f15baff6efd77d1bb308039b52d1da567e2009a1e
+  .github/prompts/raise-support-ticket-summary.prompt.md: sha256:36e5aaa99489933edf71edd4f5cc8f28e0693ed7492b52e21d578130802b1d5a

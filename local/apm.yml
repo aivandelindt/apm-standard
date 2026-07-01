@@ -1,0 +1,21 @@
+# local/apm.yml — playground workspace for iterating on this package
+#
+# Open ./local as a separate VS Code workspace (or multi-root workspace entry)
+# so skill/rule discovery uses this deployed context instead of source files.
+name: azure-platform-agent-standards-local
+version: 0.1.0
+
+# Pin explicit targets so install behavior stays deterministic.
+targets:
+  - copilot
+  - claude
+  - cursor
+
+# Pattern example for monorepos where local/ sits beside package directories:
+# dependencies:
+#   apm:
+#     - path: ./packages/department/standards-security
+#     - path: ./packages/team/frontend-react
+
+# For this repository layout, use this command from repo root to populate local/:
+# apm install --target copilot,claude,cursor --root ./local

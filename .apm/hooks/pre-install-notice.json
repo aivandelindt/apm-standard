@@ -1,0 +1,15 @@
+{
+  "hook": "pre-install",
+  "message": "azure-platform-agent-standards installs AI agent context including MCP server configuration for live Azure resource access. Review apm.yml and apm-policy.yml before proceeding. See README.md for governance details.",
+  "severity": "info",
+  "actions": [
+    {
+      "label": "View governance policy",
+      "url": "https://github.com/<your-org>/azure-platform-agent-standards/blob/main/apm-policy.yml"
+    },
+    {
+      "label": "View README",
+      "url": "https://github.com/<your-org>/azure-platform-agent-standards/blob/main/README.md"
+    }
+  ]
+}

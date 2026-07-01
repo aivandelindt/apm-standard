@@ -1,0 +1,48 @@
+# apm-policy.yml — org governance for AI agent dependencies
+# Place this file at <org>/.github/apm-policy.yml so it auto-applies to every repo.
+#
+# Rollout sequence:
+#   Phase 1 (current): enforcement: warn
+#     - Let CI surface violations without breaking builds.
+#     - Run for a minimum of two full sprints with zero new violations.
+#   Phase 2: enforcement: block
+#     - Flip once the warn-cycle is clean: `apm audit --ci --policy org`
+#       returns exit 0 across ALL org repos for 5 consecutive business days.
+#     - Announce the flip date at least one sprint ahead in #platform-eng.
+#
+# NOTE: The policy enforcement engine (enforcement: block) is in early preview.
+# Pin your APM version (see CI workflows) before relying on this as a hard gate.
+
+version: 1
+enforcement: warn   # change to "block" only after the rollout criteria above are met
+
+dependencies:
+  allow:
+    - "github.com/microsoft/**"
+    - "github.com/awesome-copilot/**"   # community-maintained; review changes before merging refresh PRs
+    - "github.com/<your-org>/**"        # replace <your-org> with your GitHub org slug
+  deny:
+    - "*"   # deny-all fallback — only allow-listed sources pass
+
+mcp:
+  allow:
+    transports: [stdio, http]
+  deny:
+    # Block any package whose name contains "unofficial" — catches common typosquats.
+    - "*unofficial*"
+    - "*-unofficial-*"
+
+manifest:
+  # Set to true once teams have reviewed their local .apm/ includes in PRs.
+  require_explicit_includes: true   # changed from false — auto includes are a supply-chain risk
+
+  # Require version pins on all apm dependencies (no floating "latest").
+  require_version_pins: true
+
+unmanaged_files:
+  # Warn when agent-config files appear outside of APM-managed paths.
+  scan:
+    - ".github/"
+    - ".claude/"
+    - ".cursor/"
+    - ".codex/"

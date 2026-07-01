@@ -1,0 +1,50 @@
+name: APM Install Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  apm-ci:
+    name: APM policy & lockfile check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Pin to a specific APM action version to prevent silent breakage
+      # when the policy enforcement engine changes between minor versions.
+      # Update this pin deliberately alongside apm.lock.yaml.
+      - name: Install and compile APM assets
+        uses: microsoft/apm-action@v1.2.0   # pin — do not use floating @v1
+        with:
+          compile: 'true'
+
+      # --frozen fails if apm.lock.yaml is missing or out of date.
+      # To resolve: run `apm install` locally, commit the updated lockfile.
+      - name: Install (frozen lockfile)
+        run: apm install --frozen
+
+      # Runs 6 baseline + 16 policy checks from <org>/.github/apm-policy.yml.
+      # Currently warns only (enforcement: warn in policy).
+      # When enforcement flips to "block", this step will fail the build on violations.
+      - name: Audit against org policy
+        run: apm audit --ci --policy org
+
+      # Optional: validate Bicep entry point if present in this repo.
+      # Override BICEP_ENTRY to match your project's entry file.
+      - name: Validate Bicep (if present)
+        if: hashFiles('**/*.bicep') != ''
+        run: az bicep build --file "${BICEP_ENTRY:-./infra/main.bicep}"
+        env:
+          BICEP_ENTRY: ${{ vars.BICEP_ENTRY }}
+
+      # Optional: validate Terraform if present in this repo.
+      - name: Terraform fmt check (if present)
+        if: hashFiles('**/*.tf') != ''
+        run: terraform fmt -check -recursive "${TF_DIR:-./infra}"
+        env:
+          TF_DIR: ${{ vars.TF_DIR }}

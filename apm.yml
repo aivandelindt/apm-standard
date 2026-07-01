@@ -1,0 +1,57 @@
+# apm.yml — org-wide Azure IaC + Cloud Support agent standards
+name: azure-platform-agent-standards
+version: 1.0.0
+description: >
+  Shared AI agent context for Azure infrastructure-as-code (Bicep/Terraform)
+  and cloud service support engineering across the org.
+
+# Explicit includes prevent WIP/draft files from shipping unintentionally.
+# Add each primitive path as you promote it to "ready".
+includes:
+  - .apm/instructions/azure-bicep-standards.instructions.md
+  - .apm/instructions/azure-terraform-standards.instructions.md
+  - .apm/instructions/azure-naming-tagging.instructions.md
+  - .apm/instructions/cloud-support-triage.instructions.md
+  - .apm/skills/bicep-module-review/SKILL.md
+  - .apm/skills/terraform-plan-review/SKILL.md
+  - .apm/skills/azure-cost-guardrails/SKILL.md
+  - .apm/skills/incident-postmortem/SKILL.md
+  - .apm/prompts/generate-bicep-module.prompt.md
+  - .apm/prompts/generate-terraform-stack.prompt.md
+  - .apm/prompts/raise-support-ticket-summary.prompt.md
+  - .apm/prompts/draft-rca.prompt.md
+  - .apm/agents/iac-reviewer.agent.md
+  - .apm/agents/oncall-support.agent.md
+
+# Leave targets unset — APM auto-detects harnesses in each consuming repo.
+# Uncomment and restrict once you have confirmed which agent stacks are in use:
+# targets:
+#   - copilot
+#   - claude
+#   - cursor
+
+dependencies:
+  apm:
+    # Curated Azure-focused plugin from GitHub's community marketplace.
+    # IMPORTANT: pin to a specific tag/SHA in apm.lock.yaml to prevent drift.
+    - github/awesome-copilot/plugins/azure-cloud-development#a4aebcd4
+    # On-call / incident-response prompt pack.
+    - github/awesome-copilot/plugins/devops-oncall#a4aebcd4
+
+  mcp:
+    # Azure MCP server — lets agents query live Azure resources/subscriptions.
+    # Version is pinned; update deliberately and re-run `apm install` to refresh the lockfile.
+    - name: azure
+      transport: stdio
+      command: npx
+      args: ["-y", "@azure/mcp-server@0.6.0"]
+
+    # GitHub MCP for PR/issue-aware support workflows.
+    - name: io.github.github/github-mcp-server
+      transport: http
+
+# Scripts are helpers for local dev; consuming repos should override paths as needed.
+scripts:
+  validate-bicep: "az bicep build --file ${BICEP_ENTRY:-./infra/main.bicep}"
+  plan-terraform: "terraform -chdir=${TF_DIR:-./infra} plan -out=tfplan"
+  lint-instructions: "apm audit --local"

@@ -1,0 +1,26 @@
+
+# Root source-only mode: keep generated deploy artifacts out of repo root
+apm_modules/
+.agents/
+.claude/
+.cursor/
+.codex/
+.opencode/
+.mcp.json
+.vscode/mcp.json
+.github/agents/
+.github/hooks/
+.github/instructions/
+.github/prompts/
+
+# Local playground generated files
+local/apm.lock.yaml
+local/apm_modules/
+local/.agents/
+local/.claude/
+local/.codex/
+local/.cursor/
+local/.github/
+local/.mcp.json
+local/.opencode/
+local/.vscode/
